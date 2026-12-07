@@ -1,7 +1,7 @@
 import LegalPage, { type LegalSection } from "@/components/ui/LegalPage";
 import InquiryForm from "@/components/ui/InquiryForm";
 import { pageMeta } from "@/lib/seo";
-import { isMailConfigured } from "@/lib/mailer";
+import { formsConfig, isPrivacyFormConfigured } from "@/config/forms";
 import { businessConfig, legalConfig } from "@/config/business";
 import { isAnalyticsEnabled } from "@/config/analytics";
 
@@ -10,7 +10,6 @@ export const metadata = pageMeta({
   description: "Submit a privacy request, including a request to opt out of the sale or sharing of personal information, to Shopping Support.",
   path: "/do-not-sell",
 });
-export const dynamic = "force-dynamic";
 
 const sections: LegalSection[] = [
   { id: "rights", title: "Your Privacy Rights", body: (<>
@@ -21,7 +20,7 @@ const sections: LegalSection[] = [
   { id: "response", title: "Response Expectations", body: (<p>We will confirm receipt and respond within the period required by applicable law, generally within 45 days, and will tell you if we need more time. If we cannot fulfill a request, we will explain why where permitted.</p>) },
   { id: "form", title: "Submit a Privacy Request", body: (<>
     <div className="not-prose rounded-lg border border-line bg-card p-6 sm:p-8">
-      <InquiryForm kind="privacy" enabled={isMailConfigured()} submitLabel="Submit Privacy Request" categoryLabel="Request Category" messageLabel="Description of Your Request" />
+      <InquiryForm kind="privacy" endpoint={isPrivacyFormConfigured ? formsConfig.privacyEndpoint : ""} submitLabel="Submit Privacy Request" categoryLabel="Request Category" messageLabel="Description of Your Request" />
     </div>
   </>) },
   { id: "contact", title: "Privacy Contact Details", body: (<p>Privacy contact: {legalConfig.privacyContactEmail}. Operator: {legalConfig.operatorName}. Address: {businessConfig.address}.</p>) },

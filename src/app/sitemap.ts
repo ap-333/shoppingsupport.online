@@ -14,6 +14,8 @@ const pages: { path: string; priority: number; freq: "weekly" | "monthly" | "yea
   { path: "/do-not-sell", priority: 0.3, freq: "yearly", legal: true },
 ];
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const built = new Date();
   return pages.map((p) => ({

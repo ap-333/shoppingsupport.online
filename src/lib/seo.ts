@@ -15,9 +15,9 @@ export function pageMeta(opts: { title: string; description: string; path: strin
       title: opts.title,
       description: opts.description,
       locale: "en_US",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Shopping Support logo on a dark background" }],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Shopping Support logo on a dark background" }],
     },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: ["/og-image.png"] },
   };
 }
 

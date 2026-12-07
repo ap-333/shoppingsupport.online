@@ -13,15 +13,14 @@ const input =
   "mt-2 block min-h-12 w-full rounded-md border border-line bg-bg px-3.5 py-2.5 text-base text-fg placeholder:text-muted hover:border-accent-2 aria-[invalid=true]:border-red-400";
 
 export default function InquiryForm({
-  kind, enabled, submitLabel, messageLabel, categoryLabel,
-}: { kind: FormKind; enabled: boolean; submitLabel: string; messageLabel: string; categoryLabel: string }) {
+  kind, endpoint, submitLabel, messageLabel, categoryLabel,
+}: { kind: FormKind; endpoint: string; submitLabel: string; messageLabel: string; categoryLabel: string }) {
   const uid = useId();
   const startedAt = useRef<number>(0);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<Status>(enabled ? "idle" : "not_configured");
+  const [status, setStatus] = useState<Status>(endpoint ? "idle" : "not_configured");
   const [serverMsg, setServerMsg] = useState("");
   const categories = kind === "contact" ? contactCategories : privacyCategories;
-  const endpoint = kind === "contact" ? "/api/contact" : "/api/privacy-request";
 
   async function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -38,18 +37,26 @@ export default function InquiryForm({
       (ev.currentTarget.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
+    // Spam protection: honeypot filled or submitted implausibly fast -> pretend success, send nothing.
+    if (data.website || (startedAt.current && Date.now() - startedAt.current < 3000)) { setStatus("success"); return; }
+    if (!endpoint) { setStatus("not_configured"); return; }
     setStatus("sending");
     try {
-      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.name, email: data.email, category: data.category, message: data.message,
+          consent: "yes", _subject: `[Shopping Support] ${kind === "contact" ? "Contact inquiry" : "Privacy request"}: ${data.category}`,
+        }),
+      });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
         setStatus("success");
         if (kind === "contact") trackFormSuccess();
         return;
       }
-      if (res.status === 503) { setStatus("not_configured"); return; }
-      if (res.status === 422 && json.errors) { setErrors(json.errors); setStatus("idle"); return; }
-      setServerMsg(json.message ?? "Something went wrong. Please try again later.");
+      setServerMsg(json.error ?? json.message ?? "We could not send your message. Please try again later.");
       setStatus("error");
     } catch {
       setServerMsg("Network error. Please check your connection and try again.");

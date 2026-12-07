@@ -1,4 +1,4 @@
-// Usage (site running on :3111): node scripts/seo-audit.mjs
+// Usage: npm run build && npx serve out -l 3111 &  then: node scripts/seo-audit.mjs
 import puppeteer from "puppeteer-core";
 
 const BASE = process.env.BASE ?? "http://localhost:3111";
@@ -12,7 +12,7 @@ const fail = (where, msg) => issues.push(`${where}: ${msg}`);
 const get = async (path) => { const r = await fetch(BASE + path, { redirect: "manual" }); return { r, body: await r.text() }; };
 
 // ---- site-level files
-for (const f of ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/favicon.ico", "/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-icon", "/opengraph-image", "/llms.txt", "/logo.svg"]) {
+for (const f of ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/favicon.ico", "/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og-image.png", "/llms.txt", "/logo.svg"]) {
   const { r } = await get(f);
   if (r.status !== 200) fail(f, `HTTP ${r.status}`);
   else notes.push(`${f} 200 ${r.headers.get("content-type")}`);
@@ -27,14 +27,9 @@ const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (smUrls.length !== pages.length) fail("/sitemap.xml", `${smUrls.length} urls, expected ${pages.length}`);
 for (const p of pages) if (!smUrls.includes(p === "/" ? DOMAIN : DOMAIN + p)) fail("/sitemap.xml", `missing ${p}`);
 if (!/<lastmod>/.test(sm)) fail("/sitemap.xml", "no lastmod");
-const api = await fetch(BASE + "/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-if (!/noindex/.test(api.headers.get("x-robots-tag") ?? "")) fail("/api/contact", "no X-Robots-Tag noindex");
 const nf = await get("/does-not-exist-404");
 if (nf.r.status !== 404) fail("404", `status ${nf.r.status}`);
 if (!/noindex/i.test(nf.body)) fail("404", "404 page is missing noindex");
-const sec = (await get("/")).r.headers;
-for (const h of ["x-content-type-options", "referrer-policy"]) if (!sec.get(h)) fail("headers", `${h} missing`);
-
 // ---- per-page
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const titles = new Map(), descs = new Map(), table = [];

@@ -15,6 +15,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 export const metadata: Metadata = {
   metadataBase: new URL(businessConfig.domain),
   applicationName: businessConfig.name,
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }], apple: "/apple-touch-icon.png" },
   authors: [{ name: businessConfig.name, url: businessConfig.domain }],
   creator: businessConfig.name,
   publisher: businessConfig.name,

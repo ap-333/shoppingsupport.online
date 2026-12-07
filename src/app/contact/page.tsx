@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Container";
 import { CallCta, PhoneText } from "@/components/ui/Phone";
 import InquiryForm from "@/components/ui/InquiryForm";
 import { pageMeta } from "@/lib/seo";
-import { isMailConfigured } from "@/lib/mailer";
+import { formsConfig, isContactFormConfigured } from "@/config/forms";
 import { businessConfig, emailHref, isAddressConfigured } from "@/config/business";
 import { independenceNote } from "@/lib/content";
 
@@ -13,8 +13,6 @@ export const metadata = pageMeta({
   description: "Contact Shopping Support's independent assistance team with a general online shopping question.",
   path: "/contact",
 });
-
-export const dynamic = "force-dynamic";
 
 export default function Contact() {
   return (
@@ -45,7 +43,7 @@ export default function Contact() {
           </aside>
           <div className="rounded-lg border border-line bg-card p-6 sm:p-9">
             <h2 className="mb-6 text-2xl font-semibold tracking-tight text-fg">Send us a message</h2>
-            <InquiryForm kind="contact" enabled={isMailConfigured()} submitLabel="Contact Shopping Support"
+            <InquiryForm kind="contact" endpoint={isContactFormConfigured ? formsConfig.contactEndpoint : ""} submitLabel="Contact Shopping Support"
               categoryLabel="Inquiry Category" messageLabel="Message" />
           </div>
         </div>
