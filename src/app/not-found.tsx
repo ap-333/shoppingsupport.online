@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 
-export const metadata: Metadata = { title: "Page Not Found | Shopping Support", robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: { absolute: "Page Not Found | Shopping Support" }, robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (
