@@ -1,0 +1,17 @@
+# Shopping Support
+
+> Shopping Support is an independently operated online shopping assistance service in the United States. It provides general, informational guidance on online shopping processes, order information, delivery resources and marketplace navigation. It is not affiliated with any retailer or marketplace and cannot access accounts, process payments or refunds, cancel or modify orders, or control deliveries.
+
+## Pages
+- [Home](https://shoppingsupport.online/): Overview of the independent guidance service
+- [Services](https://shoppingsupport.online/services): The six areas of guidance, what each covers, and its limits
+- [About](https://shoppingsupport.online/about): Who we are and our commitment to transparency
+- [FAQ](https://shoppingsupport.online/faq): Answers about what the service does and does not do
+- [Contact](https://shoppingsupport.online/contact): How to reach the team
+
+## Legal
+- [Privacy Policy](https://shoppingsupport.online/privacy-policy)
+- [Terms and Conditions](https://shoppingsupport.online/terms-and-conditions)
+- [Disclaimer](https://shoppingsupport.online/disclaimer)
+- [Advertiser Disclosure](https://shoppingsupport.online/advertiser-disclosure)
+- [Do Not Sell or Share My Personal Information](https://shoppingsupport.online/do-not-sell)
