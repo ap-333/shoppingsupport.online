@@ -8,9 +8,9 @@ export const businessConfig = {
   name: "Shopping Support",
   domain: "https://shoppingsupport.online",
   /** E.164-style number used for tel: links, e.g. "+18005550123". */
-  phone: "+1 (802) 526-9437",
+  phone: "+1 (888) 598-3160",
   /** Human-readable number shown on the site, e.g. "+1 (800) 555-0123". */
-  phoneDisplay: "+1 (802) 526-9437",
+  phoneDisplay: "+1 (888) 598-3160",
   email: "[INSERT BUSINESS EMAIL]",
   address: "[INSERT VERIFIED BUSINESS ADDRESS]",
   country: "United States",
