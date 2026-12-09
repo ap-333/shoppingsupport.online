@@ -1,6 +1,6 @@
 /**
  * Analytics and advertising configuration.
- * All identifiers start empty, so NO tracking script loads and NO events fire.
+ * Tags load only after the visitor grants consent (see GoogleTag + CookieConsent).
  *
  * To enable (only after consent text in the privacy policy is accurate):
  *  1. Set googleTagId (e.g. "G-XXXXXXXXXX" or "AW-XXXXXXXXXX").
@@ -9,6 +9,8 @@
  *  3. Set googleAdsFormConversionLabel to report successful contact submissions.
  */
 export const analyticsConfig = {
+  /** Google Tag Manager container, e.g. "GTM-XXXXXXX". Loads only after consent. */
+  googleTagManagerId: "GTM-NCBV9P4C",
   googleTagId: "",
   googleAdsId: "",
   googleAdsCallConversionLabel: "",
@@ -21,5 +23,6 @@ export const analyticsConfig = {
 export const siteVerification = { google: "", bing: "", yandex: "" } as const;
 
 export const isAnalyticsEnabled: boolean = Boolean(
+  analyticsConfig.googleTagManagerId ||
   analyticsConfig.googleTagId || analyticsConfig.googleAdsId,
 );

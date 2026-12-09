@@ -21,8 +21,17 @@ export default function GoogleTag() {
   }, []);
 
   if (!isAnalyticsEnabled || !granted) return null;
+  const gtmId = analyticsConfig.googleTagManagerId;
   const primary = analyticsConfig.googleTagId || analyticsConfig.googleAdsId;
   const configIds = [analyticsConfig.googleTagId, analyticsConfig.googleAdsId].filter(Boolean);
+
+  if (gtmId) {
+    return (
+      <Script id="gtm-init" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtmId}';document.head.appendChild(s);`}
+      </Script>
+    );
+  }
 
   return (
     <>
