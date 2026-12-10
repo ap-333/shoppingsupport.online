@@ -12,9 +12,9 @@ export const analyticsConfig = {
   /** Google Tag Manager container, e.g. "GTM-XXXXXXX". Loads only after consent. */
   googleTagManagerId: "GTM-NCBV9P4C",
   googleTagId: "",
-  googleAdsId: "",
+  googleAdsId: "AW-18621226664",
   googleAdsCallConversionLabel: "",
-  googleAdsFormConversionLabel: "",
+  googleAdsFormConversionLabel: "LY5pCMa_18gdEKi9pa9F",
   /** localStorage key for the visitor's consent choice. */
   consentStorageKey: "ss_cookie_consent_v1",
 } as const;
