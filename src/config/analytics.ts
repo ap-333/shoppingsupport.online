@@ -13,7 +13,7 @@ export const analyticsConfig = {
   googleTagManagerId: "GTM-NCBV9P4C",
   googleTagId: "",
   googleAdsId: "AW-18621226664",
-  googleAdsCallConversionLabel: "",
+  googleAdsCallConversionLabel: "JPlwCPGT1c4dEKi9pa9F",
   googleAdsFormConversionLabel: "LY5pCMa_18gdEKi9pa9F",
   /** localStorage key for the visitor's consent choice. */
   consentStorageKey: "ss_cookie_consent_v1",
